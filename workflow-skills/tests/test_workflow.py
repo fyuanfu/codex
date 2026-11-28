@@ -170,6 +170,18 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(self.run_command("git", "rev-parse", "v0.2.0^{commit}").stdout.strip(), second)
         self.assertEqual(self.workflow("status", REQ)["next"], None)
 
+    def test_installer_reads_only_pinned_commit_blobs(self):
+        source = self.root.parent / "source"
+        self.run_command("git", "clone", "--quiet", "--no-local", str(PACKAGE.parent), str(source))
+        original = source / "workflow-skills/skills/project-intake/SKILL.md"
+        committed = original.read_bytes()
+        original.write_bytes(b"Uncommitted source content")
+        (original.parent / "untracked.md").write_bytes(b"Untracked source content")
+        self.run_command(sys.executable, str(source / "workflow-skills/install.py"))
+        installed = self.root / ".agents/skills/project-intake"
+        self.assertEqual((installed / "SKILL.md").read_bytes(), committed)
+        self.assertFalse((installed / "untracked.md").exists())
+
     def test_installed_references_exist(self):
         self.install()
         for skill in (self.root / ".agents/skills").glob("*/SKILL.md"):

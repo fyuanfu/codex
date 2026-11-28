@@ -37,11 +37,25 @@ def install(source, target, update):
     manifest = safe(root, ".agents/workflow-skills.json")
     previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
     old = previous.get("files", {})
-    entries = {
-        f".agents/skills/{file.relative_to(source / 'skills').as_posix()}": file.read_bytes()
-        for file in sorted((source / "skills").rglob("*"))
-        if file.is_file() and "__pycache__" not in file.parts
-    }
+    tree = git(source, "rev-parse", "--show-prefix") + "skills"
+    result = subprocess.check_output(
+        ["git", "-C", str(source), "ls-tree", "--full-tree", "-r", "-z", revision, "--", ":/" + tree],
+        stderr=subprocess.PIPE,
+    )
+    entries = {}
+    prefix = (tree + "/").encode("utf-8")
+    for line in result.split(b"\0"):
+        if not line:
+            continue
+        header, path = line.split(b"\t", 1)
+        mode, kind, oid = header.split()
+        if kind != b"blob" or mode not in {b"100644", b"100755"} or not path.startswith(prefix):
+            raise ValueError(f"固定版本包含不支持的 Skill 文件：{path!r}")
+        name = path[len(prefix):].decode("utf-8")
+        entries[f".agents/skills/{name}"] = subprocess.check_output(
+            ["git", "-C", str(source), "cat-file", "blob", oid.decode("ascii")], stderr=subprocess.PIPE
+        )
+    skill_names = {Path(name).parent.name for name in entries if name.endswith("/SKILL.md")}
     expected = {name: digest(value) for name, value in entries.items()}
     if not entries:
         raise ValueError("缺少 Skill 包文件")
@@ -60,8 +74,8 @@ def install(source, target, update):
             changes[path] = entries[name]
         else:
             removals.append(path)
-    for skill in (source / "skills").iterdir():
-        existing = safe(root, f".agents/skills/{skill.name}")
+    for skill in sorted(skill_names):
+        existing = safe(root, f".agents/skills/{skill}")
         if existing.exists():
             for item in existing.rglob("*"):
                 relative = item.relative_to(root).as_posix()
@@ -69,7 +83,7 @@ def install(source, target, update):
                     raise ValueError(f"同名 Skill 含用户文件：{relative}")
     meta = {"version": "4.0", "source_commit": revision, "files": expected}
     if not changes and not removals and previous == meta:
-        return {"status": "UNCHANGED", "skills": len(list((source / "skills").glob("*/SKILL.md")))}
+        return {"status": "UNCHANGED", "skills": len(skill_names)}
     for path, content in changes.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
