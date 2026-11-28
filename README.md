@@ -9,5 +9,6 @@
 | 根据规格和现有代码制定技术方案 | [技术方案开发与评审](docs/design/technical-design.md) |
 | 拆解实施、验证变更、恢复进度和处理遗留 | [实施、测试与交付](docs/delivery/implementation-delivery.md) |
 | 分解里程碑，判断阶段是否可以结束 | [软件项目里程碑管理](docs/milestones/milestone-management.md) |
+| 建立可分阶段、可恢复、可验证并持续改进的 Codex 开发工作流 | [Codex Harness 开发工作流实践指南](docs/delivery/codex-harness-workflow.md) |
 
 本库的开发约定见 [AGENTS.md](AGENTS.md)，建设进度和逐篇开发记录见 [ROADMAP.md](ROADMAP.md)。
