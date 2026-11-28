@@ -25,6 +25,8 @@
 | [DOC-006](work/DOC-006-harness-workflow.md) | [Codex Harness 开发工作流实践指南](docs/delivery/codex-harness-workflow.md) | 能选择合适的 Harness、建立阶段契约和恢复入口、根据证据验收并复盘；明确原文依据、扩展建议和未实测限制 |
 | [DOC-007](work/DOC-007-workflow-bootstrap.md) | [项目开发工作流初始化实施方案](docs/delivery/project-workflow-bootstrap.md) | 可从 GitHub 独立获取并在无业务资料时安装。支持独立导入、需求与设计、ExecPlan、TDD、验收和交付索引，节点提示词可以复制执行 |
 
+| [DOC-008](work/DOC-008-workflow-skills.md) | [工作流 Skills V4](docs/delivery/workflow-skills.md) | 可安装项目级 Skill，完成计算器交付与恢复，并拒绝验收证据与候选不匹配的登记 |
+
 退出时核对正文及导航可访问，工作项记录审阅和剩余事项。
 
 ## 持续维护
