@@ -23,6 +23,7 @@
 | 工作项 | 正式文档 | 退出条件 |
 |---|---|---|
 | [DOC-006](work/DOC-006-harness-workflow.md) | [Codex Harness 开发工作流实践指南](docs/delivery/codex-harness-workflow.md) | 能选择合适的 Harness、建立阶段契约和恢复入口、根据证据验收并复盘；明确原文依据、扩展建议和未实测限制 |
+| [DOC-007](work/DOC-007-workflow-bootstrap.md) | [项目开发工作流初始化实施方案](docs/delivery/project-workflow-bootstrap.md) | 可作为独立输入指导 Agent 生成项目适配的 Harness + ExecPlan 工作流；包含输入、文件契约、执行步骤、验收、恢复及限制 |
 
 退出时核对正文及导航可访问，工作项记录审阅和剩余事项。
 
