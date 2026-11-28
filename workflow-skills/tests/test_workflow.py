@@ -105,6 +105,13 @@ class WorkflowTest(unittest.TestCase):
         self.workflow("init")
         self.assertEqual(after, self.snapshot())
 
+    def test_empty_repository_has_clean_generated_diff(self):
+        self.install()
+        self.assertEqual(self.workflow("init")["status"], "INSTALLED_AWAITING_CONTEXT")
+        self.run_command("git", "add", ".")
+        self.run_command("git", "diff", "--cached", "--check")
+        self.assertFalse((self.root / "deliverables/apps").exists())
+
     def test_unmanaged_skill_conflict_preserves_all_files(self):
         self.put(".agents/skills/project-intake/SKILL.md", "user skill")
         before = self.snapshot()

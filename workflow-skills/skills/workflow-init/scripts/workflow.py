@@ -122,8 +122,8 @@ def initialize(root, args):
         fail("WORKFLOW.md 的 V4 管理区块不完整或重复")
     next_text = old
     if start not in old:
-        heading, separator, body = old.partition("\n")
-        next_text = f"{heading}\n\n{block}\n{separator}{body}"
+        heading, _, body = old.partition("\n")
+        next_text = f"{heading}\n\n{block}\n" + (f"\n{body}" if body else "")
     elif args.update:
         prefix, _, tail = old.partition(start)
         _, _, suffix = tail.partition(end)
