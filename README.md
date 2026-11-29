@@ -11,6 +11,7 @@
 | 分解里程碑，判断阶段是否可以结束 | [软件项目里程碑管理](docs/milestones/milestone-management.md) |
 | 建立可分阶段、可恢复、可验证并持续改进的 Codex 开发工作流 | [Codex Harness 开发工作流实践指南](docs/delivery/codex-harness-workflow.md) |
 | 安装项目工作流并用 Skills 执行 | [工作流 Skills V4](docs/delivery/workflow-skills.md) |
+| 排查 Work 中原生 `$workflow-init` 的启动故障 | [Work 执行器故障排查记录](docs/delivery/workflow-init-work-sandbox.md) |
 
 ## 快速使用 · Codex 工作流 Skills
 
