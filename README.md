@@ -20,4 +20,15 @@
 
 [V2 初始化指南](docs/delivery/project-workflow-bootstrap.md)记录原有流程及历史项目约定。
 
+## 快速启动 · PPT 生成工作流
+
+在 Codex 中打开要构建工作流的目标 Git 仓库，复制并运行下面整段指令。指令中的下载地址固定到规范的具体提交。
+
+```text
+从以下 GitHub Raw 地址下载 `ppt-workflow-bootstrap.md` 到临时文件，并完整读取：
+https://raw.githubusercontent.com/fyuanfu/codex/807fe4df7fe2b0b194e6465c2dd459664cb1c47c/docs/delivery/ppt-workflow-bootstrap.md
+
+以当前打开的 Git 仓库为目标，按规范定义的 Codex 开发流程，实际构建并验收完整的 PPT 生成工作流，支持 Codex 和 Qoder。授权执行规范内的开发、测试和本地文件生成。保留既有文件，未经明确授权不得推送远端。不得只输出规划、空目录或 Skill 模板。记录真实验收证据、未通过项及其原因。
+```
+
 本库的开发约定见 [AGENTS.md](AGENTS.md)，建设进度和逐篇开发记录见 [ROADMAP.md](ROADMAP.md)。
