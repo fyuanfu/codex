@@ -1,6 +1,6 @@
 # DOC-008 · Codex 工作流 Skill 化
 
-状态：待评审。读者为在 Codex 中维护绿地或已有软件项目的负责人。
+状态：已交付，`$workflow-init` 原生执行未验收。读者为在 Codex 中维护绿地或已有软件项目的负责人。
 
 用户批准方案 4。将 V2 的 N00–N11 迁入版本化 Skill 包。常用入口覆盖初始化、资料导入、需求推进、恢复和变更。独立入口覆盖评审、实施、验收和交付。保留已有文件职责及真实历史。
 
@@ -30,3 +30,10 @@
 - 两个独立会话读取并执行项目安装的 Skill 文件。在此环境尝试运行 Codex CLI 的提示调试及独立执行，均因只读文件系统启动失败。宿主原生 Skill 选择与触发仍待实际支持该入口的宿主复验。
 - M02 将除法改为最多三位。变更后测试先观察到 `0.13` 与预期 `0.125` 不符，随后聚焦测试通过。独立从候选提交 `659798d551b54dab4a6b19ae1f314e91c9ed2a2e` 导出，禁用 socket 和 connect 时 13/13 黑盒通过，公开回归 10/10。旧版 `2 / 3` 与 `1 / 8` 分别输出 `0.67` 与 `0.13`，新版分别输出 `0.667` 与 `0.125`。
 - 复核 M01/M02 的交付索引各有一条记录，分别链接自己的验收纪要。两个本地附注标签分别解析到各自获批候选，M02 登记后首版标签指向未变化。计算器试用提交保存在隔离验收仓库。
+
+## 2026-11-29 · Codex 云端复验与交付
+
+- 在 Codex CLI `0.172.0-alpha.2` 的 Linux 云环境中，从提交 `3ba3b601adbccd99d257cd6cc5cfa5dc1fcd1ffa` 将 V4 包安装到无提交的独立 Git 仓库。Codex app-server 的 `skills/list` 发现并启用了 9 个项目级 Skill，路径均指向验收仓库的 `.agents/skills/`。
+- 在包来源仓库运行 `python3 -B -m unittest discover -s workflow-skills/tests -v`，7 项全部通过。
+- 将 CLI 状态放到可写目录，并从云端宿主启动 CLI。保留 Codex 的 `workspace-write` 沙箱时，`git status --short` 能正常执行。提交 `$workflow-init` 后，Codex 已创建会话，但模型服务返回 HTTP 401，执行未进入 Skill。验收仓库未生成 `AGENTS.md` 或 `management/WORKFLOW.md`，也未验证下一步 `$project-intake` 提示。
+- 按交付决定结束本轮复验并提交记录。原生触发保留为未验收项。如需恢复，使用已授权的 Codex 会话，在只安装了 V4 包的空 Git 仓库调用 `$workflow-init`，核对生成文件、N00 日志和 `$project-intake` 提示。
