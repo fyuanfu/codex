@@ -1,0 +1,10 @@
+{
+  "README.md": "# 项目\n\n从 [工作流入口](management/WORKFLOW.md)查找可用 Skill。\n",
+  "AGENTS.md": "# 仓库规则\n\n按 [工作流](management/WORKFLOW.md)选择 Skill，核对授权、证据和当前阶段。保留已有行为与历史。每次执行记录实际结果与下一步。\n",
+  "management/GOALS.md": "# 项目目标\n\n待通过 $project-intake 导入项目资料。\n",
+  "management/ROADMAP.md": "# 路线图\n\n| 里程碑 | 目标 | 需求 | 依赖 | 退出条件 | 状态 |\n|---|---|---|---|---|---|\n",
+  "management/PLANS.md": "# ExecPlan 指南\n\n按可验收行为分增量，记录需求和验收编号、前置条件、Red/Green/Refactor、验证与恢复。模板见仓库 Skill 包中 workflow-init/assets/exec-plan.md。\n",
+  "management/requirements/README.md": "# 需求索引\n\n| 需求 | 规格与版本 | 状态 | 里程碑 | 下一步 |\n|---|---|---|---|---|\n",
+  "management/harness/build-log.md": "# 工作流执行日志\n",
+  "deliverables/README.md": "# 交付索引\n\n正式版本由 $delivery-register 登记。\n"
+}
